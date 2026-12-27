@@ -126,15 +126,6 @@ func ParseFrames(stack string) ([]Frame, string) {
 			continue
 		}
 		if m := reNodeLine.FindStringSubmatch(ln); m != nil {
-	// .NET: "at Ns.Class.Method(args) in /src/File.cs:line 42"; the
-	// "in file:line N" part is absent for framework frames. The
-	// function must contain a dot (namespace) so a message line like
-	// "at home (now)" is not read as a frame. Generic arity/method
-	// type arguments (Repo`1.Find[T]) are part of the name.
-	reDotNetLine = regexp.MustCompile(`^\s*at ((?:[\w` + "`" + `]+(?:\[[^\]]*\])?\.)+[\w` + "`" + `]+(?:\[[^\]]*\])?)\([^):]*\)(?: in (.+):line (\d+))?$`)
-	// Ruby: "/app/models/order.rb:12:in 'total'" (older Rubies use a
-	// backtick before the method name); the :in part may be absent.
-	reRubyLine = regexp.MustCompile("^\s*(\S+\.rb):(\d+)(?::in [`'](.+?)['`])?$")
 			lang = "node"
 			frames = append(frames, Frame{Func: m[1], File: m[2], Line: atoi(m[3])})
 		}
